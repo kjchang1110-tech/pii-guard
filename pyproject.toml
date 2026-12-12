@@ -8,14 +8,13 @@ version = "0.2.0"
 description = "繁體中文（台灣）個人資料去識別化工具 / Traditional Chinese PII de-identification tool"
 requires-python = ">=3.11"
 dependencies = [
-    "presidio-analyzer>=2.2.355",
-    "presidio-anonymizer>=2.2.355",
-    "transformers>=4.40.0",
+    "presidio-analyzer>=2.2.366",
+    "presidio-anonymizer>=2.2.366",
+    "transformers>=5.10.0",
     "torch>=2.2.0",
     "spacy>=3.7.0",
     "zh-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/zh_core_web_sm-3.8.0/zh_core_web_sm-3.8.0-py3-none-any.whl",
-    "spacy-transformers>=1.3.0",
-    "spacy-huggingface-pipelines>=0.0.4",
+    "spacy-transformers>=2.0.0",
     "mcp>=1.0.0",
 ]
 

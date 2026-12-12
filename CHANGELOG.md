@@ -5,6 +5,17 @@
 
 ## [未發布]
 
+### 依賴（fork、2026-12-12、transformers 4.53.2 的已知漏洞修補）
+
+- **移除 `spacy-huggingface-pipelines`**：該套件 0.0.4（2023、已無更新）宣告 `transformers<5`、
+  擋住 transformers 的安全修補。presidio-analyzer 2.2.366 起自帶 `presidio_hf_token_pipe`
+  取代它的 `hf_token_pipe`、不再需要此套件。
+- 下限改為 `presidio-analyzer`／`presidio-anonymizer>=2.2.366`、`transformers>=5.10.0`
+  （PYSEC-2026-2288／2289／2290／3929 修補線）、`spacy-transformers>=2.0.0`（1.x 限 transformers<4.53.3）。
+- 驗證：拋棄式 venv（transformers 5.16.1、presidio 2.2.366）跑合成樣本（含 >350 字長文與長 ASCII 行），
+  遮蔽輸出與 mapping 逐 byte 與舊版相同；NER pipe 由 `hf_token_pipe` 換成 `presidio_hf_token_pipe`；
+  測試失敗清單與升級前相同（僅缺 formats extras 的 10 項）。
+
 ### 修正（fork、2026-09-03、對照評估 data-deidentification 逼出）
 
 - **統編檢核碼改財政部 112/4 新制**（`TwBusinessIdRecognizer._validate_checksum`）：

@@ -114,8 +114,9 @@ def _create_nlp_engine(ckip_model: str):
         return engine
 
     except (ImportError, OSError, ValueError) as exc:
-        # ValueError covers "Can't find factory for 'hf_token_pipe'" when
-        # spacy-transformers is not installed.
+        # ValueError covers "Can't find factory for ..." when the NER spaCy pipe
+        # cannot be registered (presidio ≥ 2.2.366 ships its own
+        # `presidio_hf_token_pipe`; older presidio used spacy-huggingface-pipelines).
         logger.warning(
             "TransformersNlpEngine unavailable (%s). "
             "PERSON/ORG/LOCATION detection via CKIP will be disabled. "
